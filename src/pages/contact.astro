@@ -1,0 +1,263 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeader from '../components/SectionHeader.astro';
+import BookingWizard from '../components/BookingWizard';
+import { SITE, buildWhatsAppUrl } from '../data/site';
+
+const primaryWhatsAppUrl = buildWhatsAppUrl(
+  `Hi ${SITE.businessName}, I would like to inquire about a vehicle repair or mobile assistance.`,
+  SITE.phones.primary,
+);
+const secondaryWhatsAppUrl = buildWhatsAppUrl(
+  `Hi ${SITE.businessName}, I would like to inquire about a vehicle repair in ${SITE.location.display}.`,
+  SITE.phones.secondary,
+);
+
+// Town-level Butterworth, Eastern Cape OpenStreetMap embed (no fabricated street pin)
+const osmEmbedUrl =
+  'https://www.openstreetmap.org/export/embed.html?bbox=28.0950%2C-32.3650%2C28.2050%2C-32.2950&layer=mapnik';
+const osmLinkUrl = 'https://www.openstreetmap.org/#map=13/-32.3308/28.1498';
+
+const hasOptionalDetails = Boolean(SITE.streetAddress || SITE.email || SITE.operatingHours);
+---
+
+<BaseLayout
+  title={`Contact Us | ${SITE.businessName} — ${SITE.location.display}`}
+  description={`Contact ${SITE.businessName} in ${SITE.location.display}. ${SITE.callWhatsAppLabel} ${SITE.inquiriesLabel}: ${SITE.phones.primary.display} or ${SITE.phones.secondary.display}.`}
+>
+  <!-- Dark Header Band -->
+  <section class="bg-kinetic-dark border-b-4 border-[#009AB4] bg-[#1A2930] py-14 text-white sm:py-16 dark:bg-[#0B1317]">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl">
+        <div class="mb-3 flex items-center gap-3">
+          <span
+            aria-hidden="true"
+            class="inline-block h-1 w-8 bg-[#009AB4]"
+            style="transform: skewX(-20deg);"
+          />
+          <p class="font-heading text-xs font-bold tracking-[0.14em] text-[#009AB4] uppercase">
+            {SITE.callWhatsAppLabel} &bull; {SITE.inquiriesLabel}
+          </p>
+        </div>
+        <h1 class="font-heading text-3xl leading-[1.08] font-bold tracking-[0.02em] text-white uppercase sm:text-5xl">
+          Contact Us
+        </h1>
+        <p class="mt-4 text-base leading-relaxed text-[#DCE4E8] sm:text-lg">
+          {SITE.callWhatsAppLabel} {SITE.inquiriesLabel} &mdash; we are here to help across{' '}
+          {SITE.location.display}.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Direct Contact Cards + General Town Map -->
+  <section class="border-b border-[#DCE4E8] bg-[#FFFFFF] py-14 sm:py-16 dark:border-[#263B45] dark:bg-[#0F191E]">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid gap-6 lg:grid-cols-2">
+        <!-- CALL / WHATSAPP Card -->
+        <div class="flex flex-col justify-between border border-[#DCE4E8] border-t-4 border-t-[#009AB4] bg-[#F4F7F8] p-6 sm:p-8 dark:border-[#263B45] dark:bg-[#132026]">
+          <div>
+            <p class="font-heading text-xs font-bold tracking-[0.14em] text-[#007A8F] uppercase dark:text-[#2AC2DC]">
+              {SITE.callWhatsAppLabel} &mdash; {SITE.inquiriesLabel}
+            </p>
+            <h2 class="mt-2 font-heading text-2xl font-bold text-[#1A2930] uppercase dark:text-[#F4F7F8]">
+              Speak With Us Directly
+            </h2>
+            <p class="mt-3 text-sm leading-relaxed text-[#4A5D66] dark:text-[#B6C6CE]">
+              Call or message either number below for mechanical diagnostics, repairs, mobile
+              call-outs, or roadside assistance in {SITE.location.display}.
+            </p>
+
+            <div class="mt-6 space-y-4">
+              <div class="border border-[#DCE4E8] bg-white p-5 dark:border-[#263B45] dark:bg-[#16242B]">
+                <p class="text-[11px] font-semibold tracking-[0.1em] text-[#4A5D66] uppercase dark:text-[#B6C6CE]">
+                  Primary Line
+                </p>
+                <a
+                  href={SITE.phones.primary.tel}
+                  class="mt-1 block font-heading text-2xl font-bold tracking-[0.04em] text-[#1A2930] transition-colors hover:text-[#007A8F] sm:text-3xl dark:text-[#F4F7F8] dark:hover:text-[#2AC2DC]"
+                >
+                  {SITE.phones.primary.display}
+                </a>
+                <div class="mt-4 flex flex-wrap gap-2.5">
+                  <a
+                    href={SITE.phones.primary.tel}
+                    class="inline-flex min-h-[44px] items-center justify-center border border-[#1A2930] bg-white px-5 py-2.5 text-xs font-bold tracking-[0.08em] text-[#1A2930] uppercase transition-colors hover:bg-[#1A2930] hover:text-white dark:border-[#2AC2DC] dark:bg-[#0F191E] dark:text-[#F4F7F8] dark:hover:bg-[#009AB4] dark:hover:text-[#0B1317]"
+                  >
+                    Call {SITE.phones.primary.display}
+                  </a>
+                  <a
+                    href={primaryWhatsAppUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex min-h-[44px] items-center justify-center bg-[#009AB4] px-5 py-2.5 text-xs font-bold tracking-[0.08em] text-[#1A2930] uppercase transition-colors hover:bg-[#1A2930] hover:text-white dark:text-[#0B1317] dark:hover:bg-[#2AC2DC]"
+                  >
+                    WhatsApp
+                  </a>
+                </div>
+              </div>
+
+              <div class="border border-[#DCE4E8] bg-white p-5 dark:border-[#263B45] dark:bg-[#16242B]">
+                <p class="text-[11px] font-semibold tracking-[0.1em] text-[#4A5D66] uppercase dark:text-[#B6C6CE]">
+                  Secondary Line
+                </p>
+                <a
+                  href={SITE.phones.secondary.tel}
+                  class="mt-1 block font-heading text-2xl font-bold tracking-[0.04em] text-[#1A2930] transition-colors hover:text-[#007A8F] sm:text-3xl dark:text-[#F4F7F8] dark:hover:text-[#2AC2DC]"
+                >
+                  {SITE.phones.secondary.display}
+                </a>
+                <div class="mt-4 flex flex-wrap gap-2.5">
+                  <a
+                    href={SITE.phones.secondary.tel}
+                    class="inline-flex min-h-[44px] items-center justify-center border border-[#1A2930] bg-white px-5 py-2.5 text-xs font-bold tracking-[0.08em] text-[#1A2930] uppercase transition-colors hover:bg-[#1A2930] hover:text-white dark:border-[#2AC2DC] dark:bg-[#0F191E] dark:text-[#F4F7F8] dark:hover:bg-[#009AB4] dark:hover:text-[#0B1317]"
+                  >
+                    Call {SITE.phones.secondary.display}
+                  </a>
+                  <a
+                    href={secondaryWhatsAppUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex min-h-[44px] items-center justify-center bg-[#007A8F] px-5 py-2.5 text-xs font-bold tracking-[0.08em] text-white uppercase transition-colors hover:bg-[#1A2930] dark:bg-[#009AB4] dark:text-[#0B1317] dark:hover:bg-[#2AC2DC]"
+                  >
+                    WhatsApp
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <p class="mt-6 border-t border-[#DCE4E8] pt-4 text-xs font-medium text-[#4A5D66] dark:border-[#263B45] dark:text-[#B6C6CE]">
+            {SITE.primaryHeadline} &middot; {SITE.trustHighlights[0]} &middot;{' '}
+            {SITE.trustHighlights[1]}
+          </p>
+        </div>
+
+        <!-- Service Area Card with Town-Level OpenStreetMap Embed -->
+        <div class="flex flex-col border border-[#DCE4E8] border-t-4 border-t-[#1A2930] bg-white dark:border-[#263B45] dark:border-t-[#2AC2DC] dark:bg-[#16242B]">
+          <div class="p-6 sm:p-8 sm:pb-5">
+            <p class="font-heading text-xs font-bold tracking-[0.14em] text-[#007A8F] uppercase dark:text-[#2AC2DC]">
+              Service Area
+            </p>
+            <h2 class="mt-2 font-heading text-2xl font-bold text-[#1A2930] uppercase dark:text-[#F4F7F8]">
+              {SITE.location.display}, {SITE.location.country}
+            </h2>
+            <p class="mt-3 text-sm leading-relaxed text-[#4A5D66] dark:text-[#B6C6CE]">
+              We operate as a 100% mobile outcall mechanic service across {SITE.location.display}
+              &mdash; no walk-in workshop visit needed. Share your nearby landmark when you call or
+              message us on WhatsApp.
+            </p>
+          </div>
+
+          <div class="relative mx-6 mb-4 aspect-[16/10] overflow-hidden border border-[#DCE4E8] bg-[#F4F7F8] sm:mx-8 dark:border-[#263B45] dark:bg-[#0F191E]">
+            <iframe
+              title={`General map of ${SITE.location.display}, ${SITE.location.country}`}
+              src={osmEmbedUrl}
+              class="h-full w-full border-0 dark:brightness-90 dark:contrast-110"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+            />
+          </div>
+
+          <div class="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-[#DCE4E8] bg-[#F4F7F8] px-6 py-4 sm:px-8 dark:border-[#263B45] dark:bg-[#132026]">
+            <span class="text-xs font-medium text-[#4A5D66] dark:text-[#B6C6CE]">
+              General town area &middot; {SITE.location.display}
+            </span>
+            <a
+              href={osmLinkUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex min-h-[38px] items-center gap-1.5 text-xs font-bold tracking-[0.08em] text-[#007A8F] uppercase transition-colors hover:text-[#1A2930] dark:text-[#2AC2DC] dark:hover:text-white"
+            >
+              Open Butterworth Map
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="13"
+                height="13"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M15 3h6v6" />
+                <path d="M10 14 21 3" />
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      {/* Conditionally render optional contact details ONLY when non-empty in SITE */}
+      {hasOptionalDetails && (
+        <div class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {SITE.streetAddress && (
+            <div class="border border-[#DCE4E8] bg-[#F4F7F8] p-5 dark:border-[#263B45] dark:bg-[#132026]">
+              <p class="font-heading text-xs font-bold tracking-[0.12em] text-[#007A8F] uppercase dark:text-[#2AC2DC]">
+                Address
+              </p>
+              <p class="mt-2 text-sm text-[#1A2930] dark:text-[#F4F7F8]">{SITE.streetAddress}</p>
+            </div>
+          )}
+          {SITE.email && (
+            <div class="border border-[#DCE4E8] bg-[#F4F7F8] p-5 dark:border-[#263B45] dark:bg-[#132026]">
+              <p class="font-heading text-xs font-bold tracking-[0.12em] text-[#007A8F] uppercase dark:text-[#2AC2DC]">
+                Email
+              </p>
+              <p class="mt-2 text-sm text-[#1A2930] dark:text-[#F4F7F8]">
+                <a href={`mailto:${SITE.email}`} class="hover:text-[#007A8F] dark:hover:text-[#2AC2DC]">
+                  {SITE.email}
+                </a>
+              </p>
+            </div>
+          )}
+          {SITE.operatingHours && (
+            <div class="border border-[#DCE4E8] bg-[#F4F7F8] p-5 dark:border-[#263B45] dark:bg-[#132026]">
+              <p class="font-heading text-xs font-bold tracking-[0.12em] text-[#007A8F] uppercase dark:text-[#2AC2DC]">
+                Operating Hours
+              </p>
+              <p class="mt-2 text-sm text-[#1A2930] dark:text-[#F4F7F8]">{SITE.operatingHours}</p>
+            </div>
+          )}
+        </div>
+      )}
+    </div>
+  </section>
+
+  <!-- Interactive Booking Wizard Section -->
+  <section id="booking-wizard" class="bg-kinetic-grid scroll-mt-24 bg-[#F4F7F8] py-14 sm:py-20 dark:bg-[#132026]">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+      <div class="mb-10">
+        <SectionHeader
+          eyebrow="Structured Request"
+          title="Book a Mobile Call-Out or Roadside Repair"
+          subtitle="Complete the four quick steps below to prepare a clear WhatsApp booking message with your vehicle details, location, and symptoms."
+          align="center"
+        />
+      </div>
+
+      <BookingWizard client:load heading="Service Booking Wizard" />
+
+      <!-- Quick Inquiry Fallback Note -->
+      <div class="mt-8 border border-[#DCE4E8] border-l-4 border-l-[#009AB4] bg-white p-5 sm:p-6 dark:border-[#263B45] dark:bg-[#16242B]">
+        <p class="font-heading text-xs font-bold tracking-[0.12em] text-[#007A8F] uppercase dark:text-[#2AC2DC]">
+          Prefer a Direct Voice Call?
+        </p>
+        <p class="mt-2 text-sm leading-relaxed text-[#1A2930] dark:text-[#DCE4E8]">
+          If you are stranded or would rather explain the issue directly over the phone, call{' '}
+          <a href={SITE.phones.primary.tel} class="font-semibold text-[#007A8F] hover:underline dark:text-[#2AC2DC]">
+            {SITE.phones.primary.display}
+          </a>{' '}
+          or{' '}
+          <a href={SITE.phones.secondary.tel} class="font-semibold text-[#007A8F] hover:underline dark:text-[#2AC2DC]">
+            {SITE.phones.secondary.display}
+          </a>
+          .
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,51 @@
+---
+import type { TestimonialItem } from '../data/testimonials';
+
+interface Props {
+  testimonial: TestimonialItem;
+  index?: number;
+}
+
+const { testimonial, index = 0 } = Astro.props;
+const delayClass = index > 0 ? `reveal-delay-${Math.min(index % 4, 4)}` : '';
+---
+
+<figure
+  class:list={[
+    'card-accent-wipe reveal flex h-full flex-col justify-between border border-[#DCE4E8] bg-white p-6 transition-colors dark:border-[#263B45] dark:bg-[#16242B]',
+    delayClass,
+  ]}
+>
+  <div>
+    <div class="mb-4 flex items-center justify-between gap-3">
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="22"
+        height="22"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+        class="text-[#009AB4]"
+      >
+        <path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z" />
+        <path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z" />
+      </svg>
+      <span class="border border-[#DCE4E8] bg-[#F4F7F8] px-2.5 py-1 text-[11px] font-semibold tracking-[0.04em] text-[#1A2930] uppercase dark:border-[#263B45] dark:bg-[#0F191E] dark:text-[#2AC2DC]">
+        {testimonial.serviceTag}
+      </span>
+    </div>
+
+    <blockquote class="text-sm leading-relaxed text-[#1A2930] dark:text-[#DCE4E8]">
+      &ldquo;{testimonial.quote}&rdquo;
+    </blockquote>
+  </div>
+
+  <figcaption class="mt-6 border-t border-[#DCE4E8] pt-4 dark:border-[#263B45]">
+    <p class="font-heading text-sm font-bold text-[#1A2930] uppercase dark:text-[#F4F7F8]">{testimonial.name}</p>
+    <p class="mt-0.5 text-xs font-medium text-[#4A5D66] dark:text-[#B6C6CE]">{testimonial.area}</p>
+  </figcaption>
+</figure>

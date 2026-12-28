@@ -1,0 +1,241 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeader from '../components/SectionHeader.astro';
+import { SITE, buildWhatsAppUrl } from '../data/site';
+
+import bayOverview from '../assets/bay-overview.jpg';
+
+const primaryWhatsAppUrl = buildWhatsAppUrl(
+  `Hi ${SITE.businessName}, I would like to confirm availability for my area in ${SITE.location.display}.`,
+  SITE.phones.primary,
+);
+
+const COMMITMENTS = [
+  {
+    title: 'Direct Communication',
+    description:
+      'You speak directly with the mechanic handling your vehicle. We explain what we find clearly before moving ahead with repair work.',
+    icon: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+  },
+  {
+    title: 'Clean, Precision Workmanship',
+    description:
+      'Orderly fault-finding, clean assembly, and careful post-repair checks help ensure issues are addressed properly rather than patched over.',
+    icon: '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>',
+  },
+  {
+    title: 'Mobile Service Convenience',
+    description:
+      'No need to tow your vehicle to a shop. We operate on an outcall basis and come directly to your home, workplace, or roadside location.',
+    icon: '<path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>',
+  },
+  {
+    title: 'Guaranteed Work',
+    description:
+      'We stand behind the repairs we complete, taking time to test critical systems like brakes, indicators, and starting performance before handover.',
+    icon: '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>',
+  },
+];
+---
+
+<BaseLayout
+  title={`About | ${SITE.businessName} — ${SITE.location.display}`}
+  description={`About ${SITE.businessName} in ${SITE.location.display}. Straightforward mechanical care for all makes, mobile repair services, and guaranteed work.`}
+>
+  <!-- Dark Page Header Band -->
+  <section class="bg-kinetic-dark relative overflow-hidden border-b-4 border-[#009AB4] bg-[#1A2930] py-14 text-white sm:py-16 dark:bg-[#0B1317]">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl">
+        <div class="mb-3 flex items-center gap-3">
+          <span
+            aria-hidden="true"
+            class="inline-block h-1 w-8 bg-[#009AB4]"
+            style="transform: skewX(-20deg);"
+          />
+          <p class="font-heading text-xs font-bold tracking-[0.14em] text-[#009AB4] uppercase">
+            {SITE.primaryHeadline}
+          </p>
+        </div>
+        <h1 class="font-heading text-3xl leading-[1.08] font-bold tracking-[0.02em] text-white uppercase sm:text-5xl">
+          About {SITE.businessName}
+        </h1>
+        <p class="mt-4 text-base leading-relaxed text-[#DCE4E8] sm:text-lg">
+          Straightforward mechanical care built around getting you safely back on the road.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Who We Are Editorial Split -->
+  <section class="bg-[#FFFFFF] py-16 sm:py-20 dark:bg-[#0F191E]">
+    <div class="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-8">
+      <div class="reveal lg:col-span-6">
+        <SectionHeader eyebrow="Who We Are" title="Built Around Practical, Honest Repairs" />
+        <p class="mt-6 text-base leading-relaxed text-[#1A2930] dark:text-[#DCE4E8]">
+          MAPERU Auto Mechanic Repair is an independent mobile outcall auto mechanic service based
+          in Butterworth, Eastern Cape. Instead of requiring a workshop visit, we come directly to
+          your home, workplace, or roadside location. We work on all makes of vehicles &mdash; from
+          everyday commuter cars and hatchbacks to hardworking family sedans and bakkies. Whatever
+          the fault, our focus stays the same: find the real issue, fix it cleanly, and speak
+          plainly throughout.
+        </p>
+
+        <div class="mt-8 flex flex-wrap gap-3">
+          {SITE.trustHighlights.map((highlight) => (
+            <span class="border border-[#1A2930] bg-[#009AB4] px-3.5 py-1.5 text-xs font-bold tracking-[0.1em] text-[#1A2930] uppercase">
+              {highlight}
+            </span>
+          ))}
+        </div>
+
+        <p class="mt-6 border-l-4 border-[#009AB4] bg-[#F4F7F8] px-5 py-4 text-sm font-medium text-[#1A2930] dark:bg-[#16242B] dark:text-[#F4F7F8]">
+          &ldquo;{SITE.tagline}.&rdquo;
+        </p>
+      </div>
+
+      <div class="reveal reveal-delay-1 lg:col-span-6">
+        <div class="relative border border-[#DCE4E8] bg-white p-2 sm:p-3 dark:border-[#263B45] dark:bg-[#16242B]">
+          <div class="aspect-[16/9] w-full overflow-hidden bg-[#1A2930]">
+            <Image
+              src={bayOverview}
+              alt="Silver sedan raised on a hydraulic lift inside a clean, bright automotive service bay"
+              class="h-full w-full object-cover"
+              loading="eager"
+            />
+          </div>
+          <div
+            aria-hidden="true"
+            class="absolute -bottom-2 left-6 h-2 w-24 bg-[#009AB4]"
+            style="transform: skewX(-20deg);"
+          />
+          <p class="mt-3 border-t border-[#DCE4E8] pt-3 px-1 text-xs font-medium text-[#4A5D66] dark:border-[#263B45] dark:text-[#B6C6CE]">
+            {SITE.businessName} &middot; {SITE.location.display}
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 Core Commitments -->
+  <section class="bg-kinetic-grid border-y border-[#DCE4E8] bg-[#F4F7F8] py-16 sm:py-20 dark:border-[#263B45] dark:bg-[#132026]">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <SectionHeader
+        eyebrow="Our Standards"
+        title="Four Core Commitments"
+        subtitle="How we approach every on-site diagnostic check, mechanical repair, and roadside outcall."
+        align="center"
+      />
+
+      <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {COMMITMENTS.map((item, idx) => (
+          <article
+            class:list={[
+              'card-accent-wipe reveal flex flex-col border border-[#DCE4E8] bg-white p-6 dark:border-[#263B45] dark:bg-[#16242B]',
+              idx > 0 && `reveal-delay-${idx}`,
+            ]}
+          >
+            <div
+              aria-hidden="true"
+              class="mb-5 flex h-12 w-12 items-center justify-center bg-[#1A2930] text-[#009AB4] dark:bg-[#0B1317] dark:text-[#2AC2DC]"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="22"
+                height="22"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                set:html={item.icon}
+              />
+            </div>
+            <h3 class="font-heading text-base font-bold text-[#1A2930] uppercase dark:text-[#F4F7F8]">
+              {item.title}
+            </h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-[#4A5D66] dark:text-[#B6C6CE]">
+              {item.description}
+            </p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Where We Help -->
+  <section class="bg-[#FFFFFF] py-16 sm:py-20 dark:bg-[#0F191E]">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid gap-8 border border-[#DCE4E8] bg-[#F4F7F8] p-7 sm:p-10 lg:grid-cols-12 lg:items-center dark:border-[#263B45] dark:bg-[#132026]">
+        <div class="lg:col-span-7">
+          <SectionHeader
+            eyebrow="Service Area"
+            title={`Where We Help: ${SITE.location.display}`}
+            subtitle="We assist motorists across Butterworth, Eastern Cape and surrounding access routes with mechanical repairs, non-starting vehicle call-outs, tyre breakdowns, and roadside assistance."
+          />
+          <p class="mt-4 text-sm leading-relaxed text-[#4A5D66] dark:text-[#B6C6CE]">
+            Availability for mobile call-outs depends on your exact location and current jobs. Please
+            call or message us on WhatsApp with your landmark or route so we can confirm directly.
+          </p>
+        </div>
+
+        <div class="border border-[#DCE4E8] bg-white p-6 lg:col-span-5 dark:border-[#263B45] dark:bg-[#16242B]">
+          <p class="font-heading text-xs font-bold tracking-[0.12em] text-[#007A8F] uppercase dark:text-[#2AC2DC]">
+            {SITE.callWhatsAppLabel} &mdash; {SITE.inquiriesLabel}
+          </p>
+          <div class="mt-4 space-y-2">
+            <a
+              href={SITE.phones.primary.tel}
+              class="block font-heading text-2xl font-bold tracking-[0.04em] text-[#1A2930] hover:text-[#007A8F] dark:text-[#F4F7F8] dark:hover:text-[#2AC2DC]"
+            >
+              {SITE.phones.primary.display}
+            </a>
+            <a
+              href={SITE.phones.secondary.tel}
+              class="block font-heading text-2xl font-bold tracking-[0.04em] text-[#1A2930] hover:text-[#007A8F] dark:text-[#F4F7F8] dark:hover:text-[#2AC2DC]"
+            >
+              {SITE.phones.secondary.display}
+            </a>
+          </div>
+          <a
+            href={primaryWhatsAppUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mt-5 inline-flex min-h-[44px] w-full items-center justify-center bg-[#007A8F] px-5 py-2.5 text-xs font-bold tracking-[0.08em] text-white uppercase transition-colors hover:bg-[#1A2930] dark:bg-[#009AB4] dark:text-[#0B1317] dark:hover:bg-[#2AC2DC]"
+          >
+            Confirm Availability on WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Conversion Banner -->
+  <section class="bg-kinetic-dark border-t border-[#DCE4E8] bg-[#1A2930] py-14 text-white dark:border-[#263B45] dark:bg-[#0B1317]">
+    <div class="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-4 sm:px-6 lg:flex-row lg:items-center lg:px-8">
+      <div>
+        <h2 class="font-heading text-2xl font-bold text-white uppercase sm:text-3xl">
+          Need Mechanical or Roadside Support?
+        </h2>
+        <p class="mt-2 text-sm text-[#DCE4E8] sm:text-base">
+          Browse all 8 services or send your vehicle details using our booking wizard.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <a
+          href="/services"
+          class="inline-flex min-h-[46px] items-center justify-center border border-white px-6 py-3 text-xs font-bold tracking-[0.08em] text-white uppercase transition-colors hover:border-[#009AB4] hover:bg-[#007A8F]"
+        >
+          View Our Services
+        </a>
+        <a
+          href="/contact#booking-wizard"
+          class="inline-flex min-h-[46px] items-center justify-center bg-[#009AB4] px-6 py-3 text-xs font-bold tracking-[0.08em] text-[#1A2930] uppercase transition-colors hover:bg-white"
+        >
+          Book a Mechanic
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

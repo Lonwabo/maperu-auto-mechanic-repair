@@ -1,0 +1,109 @@
+---
+import { getImage } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import GalleryGrid, { type GalleryGridItem } from '../components/GalleryGrid';
+import { galleryCategories, galleryItems } from '../data/gallery';
+import { SITE, buildWhatsAppUrl } from '../data/site';
+
+const optimizedItems: GalleryGridItem[] = await Promise.all(
+  galleryItems.map(async (item) => {
+    const thumb = await getImage({
+      src: item.image,
+      width: 900,
+      format: 'webp',
+      quality: 82,
+    });
+    const full = await getImage({
+      src: item.image,
+      width: 1600,
+      format: 'webp',
+      quality: 86,
+    });
+
+    return {
+      id: item.id,
+      title: item.title,
+      caption: item.caption,
+      category: item.category,
+      alt: item.alt,
+      thumbSrc: thumb.src,
+      fullSrc: full.src,
+      width: Number(full.attributes.width ?? item.image.width),
+      height: Number(full.attributes.height ?? item.image.height),
+    };
+  }),
+);
+
+const diagnosticWhatsAppUrl = buildWhatsAppUrl(
+  `Hi ${SITE.businessName}, I would like to share a photo of my vehicle issue for a quick check.`,
+  SITE.phones.primary,
+);
+---
+
+<BaseLayout
+  title={`Gallery | ${SITE.businessName} — ${SITE.location.display}`}
+  description={`View automotive service scenes, precision tooling, brakes, suspension, engine work, and mobile repair support from ${SITE.businessName} in ${SITE.location.display}.`}
+>
+  <!-- Dark Header Band -->
+  <section class="bg-kinetic-dark border-b-4 border-[#009AB4] bg-[#1A2930] py-14 text-white sm:py-16 dark:bg-[#0B1317]">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl">
+        <div class="mb-3 flex items-center gap-3">
+          <span
+            aria-hidden="true"
+            class="inline-block h-1 w-8 bg-[#009AB4]"
+            style="transform: skewX(-20deg);"
+          />
+          <p class="font-heading text-xs font-bold tracking-[0.14em] text-[#009AB4] uppercase">
+            {SITE.primaryHeadline}
+          </p>
+        </div>
+        <h1 class="font-heading text-3xl leading-[1.08] font-bold tracking-[0.02em] text-white uppercase sm:text-5xl">
+          Gallery
+        </h1>
+        <p class="mt-4 text-base leading-relaxed text-[#DCE4E8] sm:text-lg">
+          A look at clean workmanship, precision tooling, and everyday repairs.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Filterable Gallery Grid Island -->
+  <section class="bg-[#FFFFFF] py-14 sm:py-16 dark:bg-[#0F191E]">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <GalleryGrid client:load items={optimizedItems} categories={galleryCategories} />
+    </div>
+  </section>
+
+  <!-- Bottom CTA Band -->
+  <section class="bg-kinetic-grid border-t border-[#DCE4E8] bg-[#F4F7F8] py-14 sm:py-16 dark:border-[#263B45] dark:bg-[#132026]">
+    <div class="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 border border-[#DCE4E8] border-l-4 border-l-[#009AB4] bg-white p-7 sm:p-9 lg:flex-row lg:items-center dark:border-[#263B45] dark:bg-[#16242B]">
+      <div class="max-w-2xl">
+        <h2 class="font-heading text-2xl font-bold text-[#1A2930] uppercase sm:text-3xl dark:text-[#F4F7F8]">
+          Have a Vehicle Issue to Show Us?
+        </h2>
+        <p class="mt-2.5 text-sm leading-relaxed text-[#4A5D66] sm:text-base dark:text-[#B6C6CE]">
+          Book a diagnostic check through our online wizard or send clear photos of a leak, worn
+          disc, dashboard light, or tyre breakdown directly via WhatsApp.
+        </p>
+      </div>
+
+      <div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+        <a
+          href="/contact#booking-wizard"
+          class="inline-flex min-h-[46px] items-center justify-center bg-[#007A8F] px-6 py-3 text-xs font-bold tracking-[0.08em] text-white uppercase transition-colors hover:bg-[#1A2930] dark:bg-[#009AB4] dark:text-[#0B1317] dark:hover:bg-[#2AC2DC]"
+        >
+          Book a Service
+        </a>
+        <a
+          href={diagnosticWhatsAppUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex min-h-[46px] items-center justify-center border border-[#1A2930] bg-white px-6 py-3 text-xs font-bold tracking-[0.08em] text-[#1A2930] uppercase transition-colors hover:bg-[#1A2930] hover:text-white dark:border-[#2AC2DC] dark:bg-[#0F191E] dark:text-[#F4F7F8] dark:hover:bg-[#009AB4] dark:hover:text-[#0B1317]"
+        >
+          Send Photos on WhatsApp
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

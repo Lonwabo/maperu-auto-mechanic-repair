@@ -1,0 +1,573 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeader from '../components/SectionHeader.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import TestimonialCard from '../components/TestimonialCard.astro';
+import BookingWizard from '../components/BookingWizard';
+import KineticGridBg from '../components/KineticGridBg';
+import { SERVICES, SITE, buildWhatsAppUrl } from '../data/site';
+import { TESTIMONIALS } from '../data/testimonials';
+
+import heroMechanic from '../assets/hero-mechanic.jpg';
+import bayOverview from '../assets/bay-overview.jpg';
+import toolsPiston from '../assets/tools-piston.jpg';
+import serviceEngine from '../assets/service-engine.jpg';
+
+const primaryWhatsAppUrl = buildWhatsAppUrl(
+  `Hi ${SITE.businessName}, I would like to inquire about a vehicle repair or mobile call-out.`,
+  SITE.phones.primary,
+);
+const secondaryWhatsAppUrl = buildWhatsAppUrl(
+  `Hi ${SITE.businessName}, I need mechanical assistance in ${SITE.location.display}.`,
+  SITE.phones.secondary,
+);
+
+const PILLARS = [
+  {
+    title: 'All Makes & Models',
+    description:
+      'Straightforward servicing and mechanical diagnostics across everyday cars, hatchbacks, sedans, and bakkies without dealership runaround.',
+    icon: '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>',
+  },
+  {
+    title: 'Mobile & Roadside Ready',
+    description:
+      'We operate as a mobile outcall service — bringing our tools and mechanical expertise directly to your home, workplace, or roadside in and around Butterworth.',
+    icon: '<path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>',
+  },
+  {
+    title: 'Guaranteed Work',
+    description:
+      'Clean workmanship, proper fault-finding, and honest feedback before any repair proceeds.',
+    icon: '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>',
+  },
+];
+
+const STEPS = [
+  {
+    number: '01',
+    title: 'Call, WhatsApp, or Book',
+    description:
+      'Share your vehicle make, model, symptoms, and location in Butterworth so we can arrange your mobile outcall.',
+  },
+  {
+    number: '02',
+    title: 'Fault Check & Clear Plan',
+    description:
+      'We inspect the real cause first and talk you through what needs attention in plain language.',
+  },
+  {
+    number: '03',
+    title: 'Fixed Right & Back on the Road',
+    description:
+      'Repairs are carried out cleanly, checked carefully, and handed back with guaranteed work.',
+  },
+];
+---
+
+<BaseLayout
+  title={`${SITE.businessName} | ${SITE.primaryHeadline} — ${SITE.location.display}`}
+  description={`${SITE.businessName} in ${SITE.location.display}. ${SITE.primaryHeadline}. ${SITE.tagline}. Mobile Service and Guaranteed Work. Call / WhatsApp ${SITE.phones.primary.display} or ${SITE.phones.secondary.display}.`}
+>
+  <!-- HERO: Split / Angled Structural Layout echoing official MAPERU flyers -->
+  <section class="relative overflow-hidden border-b border-[#DCE4E8] bg-[#FFFFFF] transition-colors dark:border-[#263B45] dark:bg-[#0F191E]">
+    <!-- Subtle diagonal structural background accent on desktop -->
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute inset-y-0 right-0 hidden w-[46%] bg-[#F4F7F8] lg:block clip-diagonal-right dark:bg-[#132026]"
+    />
+    <!-- Engineered moving blueprint grid behind hero copy & panel -->
+    <KineticGridBg client:idle variant="hero" />
+
+    <div class="relative z-10 mx-auto grid max-w-7xl items-center gap-8 px-4 py-8 sm:px-6 md:py-10 lg:grid-cols-12 lg:gap-10 lg:px-8 lg:py-11">
+      <!-- Copy Column -->
+      <div class="lg:col-span-6">
+        <div class="mb-4 inline-flex flex-wrap items-center gap-2 border border-[#1A2930] bg-[#009AB4] px-3.5 py-1.5 text-[11px] font-bold tracking-[0.12em] text-[#1A2930] uppercase dark:border-[#2AC2DC]">
+          <span>{SITE.trustHighlights[0]}</span>
+          <span aria-hidden="true">&bull;</span>
+          <span>{SITE.trustHighlights[1]}</span>
+        </div>
+
+        <h1 class="font-heading text-4xl leading-[1.03] font-bold tracking-[0.02em] text-[#1A2930] uppercase sm:text-5xl lg:text-[3.35rem] dark:text-[#F4F7F8]">
+          {SITE.primaryHeadline}
+        </h1>
+
+        <div class="mt-3.5 h-1 w-20 bg-[#009AB4]" style="transform: skewX(-20deg);" aria-hidden="true" />
+
+        <p class="mt-4 max-w-xl text-base leading-relaxed text-[#4A5D66] sm:text-lg dark:text-[#B6C6CE]">
+          <strong class="font-semibold text-[#1A2930] dark:text-[#F4F7F8]">{SITE.tagline}</strong> &mdash; dependable
+          mechanical diagnostics, repairs, and roadside assistance across {SITE.location.display}.
+        </p>
+
+        <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+          <a
+            href="/contact#booking-wizard"
+            class="inline-flex min-h-[48px] items-center justify-center gap-2 bg-[#009AB4] px-6 py-3 text-xs font-bold tracking-[0.09em] text-[#1A2930] uppercase transition-colors hover:bg-[#1A2930] hover:text-white dark:text-[#0B1317] dark:hover:bg-[#2AC2DC]"
+          >
+            Book a Mechanic
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M5 12h14" />
+              <path d="m12 5 7 7-7 7" />
+            </svg>
+          </a>
+
+          <a
+            href={primaryWhatsAppUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex min-h-[48px] items-center justify-center gap-2 border border-[#1A2930] bg-white px-6 py-3 text-xs font-bold tracking-[0.08em] text-[#1A2930] uppercase transition-colors hover:bg-[#1A2930] hover:text-white dark:border-[#2AC2DC] dark:bg-[#16242B] dark:text-[#F4F7F8] dark:hover:bg-[#009AB4] dark:hover:text-[#0B1317]"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
+            </svg>
+            Call / WhatsApp: {SITE.phones.primary.display}
+          </a>
+        </div>
+
+        <dl class="mt-6 flex flex-wrap gap-x-8 gap-y-3 border-t border-[#DCE4E8] pt-5 text-sm dark:border-[#263B45]">
+          <div>
+            <dt class="text-[11px] font-semibold tracking-[0.1em] text-[#007A8F] uppercase dark:text-[#2AC2DC]">
+              Service Area
+            </dt>
+            <dd class="mt-1 font-semibold text-[#1A2930] dark:text-[#F4F7F8]">{SITE.location.display}</dd>
+          </div>
+          <div>
+            <dt class="text-[11px] font-semibold tracking-[0.1em] text-[#007A8F] uppercase dark:text-[#2AC2DC]">
+              {SITE.inquiriesLabel}
+            </dt>
+            <dd class="mt-1 font-semibold text-[#1A2930] dark:text-[#F4F7F8]">
+              <a href={SITE.phones.primary.tel} class="hover:text-[#007A8F] dark:hover:text-[#2AC2DC]">
+                {SITE.phones.primary.display}
+              </a>
+              <span class="mx-1.5 text-[#4A5D66] dark:text-[#B6C6CE]" aria-hidden="true">/</span>
+              <a href={SITE.phones.secondary.tel} class="hover:text-[#007A8F] dark:hover:text-[#2AC2DC]">
+                {SITE.phones.secondary.display}
+              </a>
+            </dd>
+          </div>
+        </dl>
+      </div>
+
+      <!-- Visual Column -->
+      <div class="relative lg:col-span-6">
+        <div class="relative border border-[#DCE4E8] bg-white p-2 sm:p-3 dark:border-[#263B45] dark:bg-[#16242B]">
+          <div class="relative aspect-[16/10] w-full overflow-hidden bg-[#1A2930] sm:aspect-[16/9]">
+            <Image
+              src={heroMechanic}
+              alt="Auto mechanic inspecting an open vehicle engine bay inside a clean, brightly lit service bay"
+              class="h-full w-full object-cover object-center"
+              loading="eager"
+              fetchpriority="high"
+            />
+          </div>
+          <!-- Crisp angled accent bar along bottom edge -->
+          <div
+            aria-hidden="true"
+            class="absolute -bottom-2 left-6 h-2 w-28 bg-[#009AB4]"
+            style="transform: skewX(-20deg);"
+          />
+          <div class="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-[#DCE4E8] pt-3 px-1 dark:border-[#263B45]">
+            <span class="font-heading text-xs font-bold tracking-[0.1em] text-[#1A2930] uppercase dark:text-[#F4F7F8]">
+              {SITE.businessName}
+            </span>
+            <span class="text-xs font-medium text-[#4A5D66] dark:text-[#B6C6CE]">
+              Diagnostics &middot; Mechanical &middot; Mobile Support
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- URGENT BREAKDOWN / QUICK ACTION STRIP -->
+  <section aria-label="Urgent roadside support" class="bg-kinetic-dark border-b-4 border-[#009AB4] bg-[#1A2930] text-white dark:bg-[#0B1317]">
+    <div class="mx-auto flex max-w-7xl flex-col items-start justify-between gap-4 px-4 py-5 sm:px-6 lg:flex-row lg:items-center lg:px-8">
+      <div class="flex items-start gap-3.5">
+        <div
+          aria-hidden="true"
+          class="flex h-10 w-10 shrink-0 items-center justify-center border border-[#009AB4] bg-[#1A2930] text-[#009AB4]"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+          </svg>
+        </div>
+        <div>
+          <p class="font-heading text-xs font-bold tracking-[0.12em] text-[#009AB4] uppercase">
+            {SITE.callWhatsAppLabel}
+          </p>
+          <p class="mt-0.5 text-sm font-medium text-white sm:text-base">
+            Stranded or facing a non-starting vehicle? Reach us directly for fast mobile support.
+          </p>
+        </div>
+      </div>
+
+      <div class="flex w-full flex-col gap-2.5 sm:w-auto sm:flex-row">
+        <a
+          href={SITE.phones.primary.tel}
+          class="inline-flex min-h-[44px] items-center justify-center gap-2 bg-[#009AB4] px-5 py-2.5 font-heading text-sm font-bold tracking-[0.06em] text-[#1A2930] uppercase transition-colors hover:bg-white"
+        >
+          <span>{SITE.phones.primary.display}</span>
+        </a>
+        <a
+          href={SITE.phones.secondary.tel}
+          class="inline-flex min-h-[44px] items-center justify-center gap-2 border border-white bg-transparent px-5 py-2.5 font-heading text-sm font-bold tracking-[0.06em] text-white uppercase transition-colors hover:border-[#009AB4] hover:bg-[#007A8F]"
+        >
+          <span>{SITE.phones.secondary.display}</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- OUR SERVICES PREVIEW GRID -->
+  <section class="bg-kinetic-grid bg-[#FFFFFF] py-16 sm:py-20 dark:bg-[#0F191E]">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
+        <SectionHeader
+          eyebrow={SITE.primaryHeadline}
+          title={SITE.servicesHeading}
+          subtitle="From full engine overhauls to unexpected roadside call-outs, we service all makes with clear communication and reliable workmanship."
+        />
+        <a
+          href="/services"
+          class="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 border border-[#1A2930] bg-white px-5 py-2.5 text-xs font-bold tracking-[0.08em] text-[#1A2930] uppercase transition-colors hover:bg-[#1A2930] hover:text-white dark:border-[#2AC2DC] dark:bg-[#16242B] dark:text-[#F4F7F8] dark:hover:bg-[#009AB4] dark:hover:text-[#0B1317]"
+        >
+          View All Services
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="14"
+            height="14"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M5 12h14" />
+            <path d="m12 5 7 7-7 7" />
+          </svg>
+        </a>
+      </div>
+
+      <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {SERVICES.map((service, index) => (
+          <ServiceCard service={service} index={index} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY CHOOSE MAPERU & 3-STEP PROCESS -->
+  <section class="border-y border-[#DCE4E8] bg-[#F4F7F8] py-16 sm:py-20 dark:border-[#263B45] dark:bg-[#132026]">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <SectionHeader
+        eyebrow="Why Choose MAPERU"
+        title="Dependable Mechanical Care Without Guesswork"
+        subtitle="Clear fault-finding, practical mobile support, and respectful communication from the first call to handover."
+        align="center"
+      />
+
+      <div class="mt-12 grid gap-6 md:grid-cols-3">
+        {PILLARS.map((pillar, idx) => (
+          <article
+            class:list={[
+              'card-accent-wipe reveal flex flex-col border border-[#DCE4E8] bg-white p-7 dark:border-[#263B45] dark:bg-[#16242B]',
+              idx > 0 && `reveal-delay-${idx}`,
+            ]}
+          >
+            <div
+              aria-hidden="true"
+              class="mb-5 flex h-12 w-12 items-center justify-center bg-[#1A2930] text-[#009AB4] dark:bg-[#0B1317] dark:text-[#2AC2DC]"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="22"
+                height="22"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                set:html={pillar.icon}
+              />
+            </div>
+            <h3 class="font-heading text-lg font-bold text-[#1A2930] uppercase dark:text-[#F4F7F8]">
+              {pillar.title}
+            </h3>
+            <p class="mt-3 text-sm leading-relaxed text-[#4A5D66] dark:text-[#B6C6CE]">
+              {pillar.description}
+            </p>
+          </article>
+        ))}
+      </div>
+
+      <!-- 3-Step Process Strip -->
+      <div class="bg-kinetic-dark mt-14 border border-[#DCE4E8] bg-[#1A2930] text-white dark:border-[#263B45] dark:bg-[#0B1317]">
+        <div class="border-b border-[#4A5D66] px-6 py-4">
+          <p class="font-heading text-xs font-bold tracking-[0.14em] text-[#009AB4] uppercase">
+            How It Works
+          </p>
+        </div>
+        <div class="grid divide-y divide-[#4A5D66] md:grid-cols-3 md:divide-x md:divide-y-0">
+          {STEPS.map((step, idx) => (
+            <div class:list={['reveal p-6 sm:p-7', idx > 0 && `reveal-delay-${idx}`]}>
+              <span class="font-heading text-2xl font-bold tracking-[0.06em] text-[#009AB4]">
+                {step.number}
+              </span>
+              <h3 class="mt-2 font-heading text-base font-bold text-white uppercase">
+                {step.title}
+              </h3>
+              <p class="mt-2 text-sm leading-relaxed text-[#DCE4E8]">
+                {step.description}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICE & TOOLING HIGHLIGHTS (Asymmetric editorial showcase) -->
+  <section class="bg-[#FFFFFF] py-16 sm:py-20 dark:bg-[#0F191E]">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
+        <SectionHeader
+          eyebrow="Inside The Work"
+          title="Clean Workmanship & Precision Tooling"
+          subtitle="A snapshot of clean mechanical diagnostics, calibrated tools, and component inspection across everyday vehicle repairs."
+        />
+        <a
+          href="/gallery"
+          class="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 border border-[#1A2930] bg-white px-5 py-2.5 text-xs font-bold tracking-[0.08em] text-[#1A2930] uppercase transition-colors hover:bg-[#1A2930] hover:text-white dark:border-[#2AC2DC] dark:bg-[#16242B] dark:text-[#F4F7F8] dark:hover:bg-[#009AB4] dark:hover:text-[#0B1317]"
+        >
+          Explore Full Gallery
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="14"
+            height="14"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M5 12h14" />
+            <path d="m12 5 7 7-7 7" />
+          </svg>
+        </a>
+      </div>
+
+      <div class="mt-10 grid gap-5 lg:grid-cols-12">
+        <figure class="reveal overflow-hidden border border-[#DCE4E8] bg-[#F4F7F8] lg:col-span-7 dark:border-[#263B45] dark:bg-[#16242B]">
+          <div class="aspect-[16/9] w-full overflow-hidden bg-[#1A2930]">
+            <Image
+              src={bayOverview}
+              alt="Silver sedan raised on a charcoal hydraulic two-post lift inside a clean, bright automotive service bay"
+              class="h-full w-full object-cover"
+              loading="lazy"
+            />
+          </div>
+          <figcaption class="border-t border-[#DCE4E8] bg-white px-5 py-4 dark:border-[#263B45] dark:bg-[#16242B]">
+            <p class="font-heading text-sm font-bold text-[#1A2930] uppercase dark:text-[#F4F7F8]">
+              Thorough Vehicle Diagnostics
+            </p>
+            <p class="mt-1 text-sm text-[#4A5D66] dark:text-[#B6C6CE]">
+              Comprehensive brake, suspension, under-vehicle, and mechanical fault checks across all makes.
+            </p>
+          </figcaption>
+        </figure>
+
+        <div class="grid gap-5 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1">
+          <figure class="reveal reveal-delay-1 flex flex-col overflow-hidden border border-[#DCE4E8] bg-[#F4F7F8] dark:border-[#263B45] dark:bg-[#16242B]">
+            <div class="aspect-[4/3] w-full overflow-hidden bg-[#1A2930] lg:aspect-[16/8]">
+              <Image
+                src={toolsPiston}
+                alt="Overhead close-up of chrome wrenches, a torque wrench, and a clean machined aluminum engine piston on a brushed steel workbench"
+                class="h-full w-full object-cover"
+                loading="lazy"
+              />
+            </div>
+            <figcaption class="border-t border-[#DCE4E8] bg-white px-5 py-3.5 dark:border-[#263B45] dark:bg-[#16242B]">
+              <p class="font-heading text-sm font-bold text-[#1A2930] uppercase dark:text-[#F4F7F8]">
+                Precision Tools &amp; Components
+              </p>
+              <p class="mt-0.5 text-xs text-[#4A5D66] dark:text-[#B6C6CE]">
+                Proper spanners, torque tools, and clean parts handling on every job.
+              </p>
+            </figcaption>
+          </figure>
+
+          <figure class="reveal reveal-delay-2 flex flex-col overflow-hidden border border-[#DCE4E8] bg-[#F4F7F8] dark:border-[#263B45] dark:bg-[#16242B]">
+            <div class="aspect-[4/3] w-full overflow-hidden bg-[#1A2930] lg:aspect-[16/8]">
+              <Image
+                src={serviceEngine}
+                alt="Machined aluminum cylinder block and internal engine components arranged neatly on a clean stainless-steel workbench"
+                class="h-full w-full object-cover"
+                loading="lazy"
+              />
+            </div>
+            <figcaption class="border-t border-[#DCE4E8] bg-white px-5 py-3.5 dark:border-[#263B45] dark:bg-[#16242B]">
+              <p class="font-heading text-sm font-bold text-[#1A2930] uppercase dark:text-[#F4F7F8]">
+                Engine Overhaul Preparation
+              </p>
+              <p class="mt-0.5 text-xs text-[#4A5D66] dark:text-[#B6C6CE]">
+                Orderly inspection and layout before reassembly.
+              </p>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CUSTOMER TESTIMONIALS -->
+  <section class="border-t border-[#DCE4E8] bg-[#F4F7F8] py-16 sm:py-20 dark:border-[#263B45] dark:bg-[#132026]">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <SectionHeader
+        eyebrow="Customer Feedback"
+        title="What Drivers Say"
+        subtitle="Feedback from motorists across Butterworth and surrounding routes who needed practical, dependable mechanical support."
+        align="center"
+      />
+
+      <div class="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {TESTIMONIALS.slice(0, 3).map((testimonial, index) => (
+          <TestimonialCard testimonial={testimonial} index={index} />
+        ))}
+      </div>
+
+      <div class="mx-auto mt-5 grid max-w-4xl gap-5 md:grid-cols-2">
+        {TESTIMONIALS.slice(3).map((testimonial, index) => (
+          <TestimonialCard testimonial={testimonial} index={index + 3} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- INLINE BOOKING & INQUIRY BAND -->
+  <section id="quick-booking" class="bg-kinetic-grid border-t border-[#DCE4E8] bg-[#FFFFFF] py-16 sm:py-20 scroll-mt-24 dark:border-[#263B45] dark:bg-[#0F191E]">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid gap-10 lg:grid-cols-12 lg:items-start">
+        <div class="space-y-6 lg:col-span-5">
+          <SectionHeader
+            eyebrow={SITE.callWhatsAppLabel}
+            title="Book a Mechanic or Request Mobile Help"
+            subtitle="Tell us what your vehicle needs and send your structured summary directly to our WhatsApp line — or call us straight away."
+          />
+
+          <div class="border border-[#DCE4E8] border-t-4 border-t-[#009AB4] bg-[#1A2930] p-6 text-white">
+            <p class="font-heading text-xs font-bold tracking-[0.12em] text-[#009AB4] uppercase">
+              {SITE.inquiriesLabel}
+            </p>
+            <p class="mt-2 text-sm leading-relaxed text-[#DCE4E8]">
+              Prefer to speak directly? Tap either number below to call or open WhatsApp.
+            </p>
+
+            <div class="mt-5 space-y-4">
+              <div class="border border-[#4A5D66] p-4">
+                <p class="text-[11px] font-semibold tracking-[0.08em] text-[#DCE4E8] uppercase">
+                  Primary Line
+                </p>
+                <a
+                  href={SITE.phones.primary.tel}
+                  class="mt-1 block font-heading text-2xl font-bold tracking-[0.04em] text-white hover:text-[#009AB4]"
+                >
+                  {SITE.phones.primary.display}
+                </a>
+                <div class="mt-3 flex flex-wrap gap-2">
+                  <a
+                    href={SITE.phones.primary.tel}
+                    class="inline-flex min-h-[40px] items-center justify-center border border-white px-4 py-2 text-xs font-semibold tracking-[0.08em] text-white uppercase transition-colors hover:border-[#009AB4] hover:bg-[#007A8F]"
+                  >
+                    Call
+                  </a>
+                  <a
+                    href={primaryWhatsAppUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex min-h-[40px] items-center justify-center bg-[#009AB4] px-4 py-2 text-xs font-bold tracking-[0.08em] text-[#1A2930] uppercase transition-colors hover:bg-white"
+                  >
+                    WhatsApp
+                  </a>
+                </div>
+              </div>
+
+              <div class="border border-[#4A5D66] p-4">
+                <p class="text-[11px] font-semibold tracking-[0.08em] text-[#DCE4E8] uppercase">
+                  Alternative Line
+                </p>
+                <a
+                  href={SITE.phones.secondary.tel}
+                  class="mt-1 block font-heading text-2xl font-bold tracking-[0.04em] text-white hover:text-[#009AB4]"
+                >
+                  {SITE.phones.secondary.display}
+                </a>
+                <div class="mt-3 flex flex-wrap gap-2">
+                  <a
+                    href={SITE.phones.secondary.tel}
+                    class="inline-flex min-h-[40px] items-center justify-center border border-white px-4 py-2 text-xs font-semibold tracking-[0.08em] text-white uppercase transition-colors hover:border-[#009AB4] hover:bg-[#007A8F]"
+                  >
+                    Call
+                  </a>
+                  <a
+                    href={secondaryWhatsAppUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex min-h-[40px] items-center justify-center bg-[#007A8F] px-4 py-2 text-xs font-semibold tracking-[0.08em] text-white uppercase transition-colors hover:bg-white hover:text-[#1A2930]"
+                  >
+                    WhatsApp
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <p class="mt-5 border-t border-[#4A5D66] pt-4 text-xs font-medium text-[#DCE4E8]">
+              Serving {SITE.location.display} &middot; {SITE.primaryHeadline}
+            </p>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7">
+          <BookingWizard client:visible heading="Quick Booking & Inquiry" compact={true} />
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

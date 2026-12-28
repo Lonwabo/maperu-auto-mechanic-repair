@@ -1,0 +1,71 @@
+---
+interface Props {
+  eyebrow?: string;
+  title: string;
+  subtitle?: string;
+  align?: 'left' | 'center';
+  theme?: 'light' | 'dark';
+  as?: 'h1' | 'h2' | 'h3';
+  class?: string;
+}
+
+const {
+  eyebrow,
+  title,
+  subtitle,
+  align = 'left',
+  theme = 'light',
+  as: Heading = 'h2',
+  class: className = '',
+} = Astro.props;
+
+const isCenter = align === 'center';
+const isDark = theme === 'dark';
+---
+
+<div class:list={[isCenter ? 'mx-auto max-w-2xl text-center' : 'max-w-2xl text-left', className]}>
+  {eyebrow && (
+    <div class:list={['mb-3 flex items-center gap-3', isCenter && 'justify-center']}>
+      <span
+        aria-hidden="true"
+        class="inline-block h-1 w-8 bg-[#009AB4]"
+        style="transform: skewX(-20deg);"
+      />
+      <p
+        class:list={[
+          'font-heading text-xs font-bold tracking-[0.14em] uppercase',
+          isDark ? 'text-[#2AC2DC]' : 'text-[#007A8F] dark:text-[#2AC2DC]',
+        ]}
+      >
+        {eyebrow}
+      </p>
+      {isCenter && (
+        <span
+          aria-hidden="true"
+          class="inline-block h-1 w-8 bg-[#009AB4]"
+          style="transform: skewX(-20deg);"
+        />
+      )}
+    </div>
+  )}
+
+  <Heading
+    class:list={[
+      'font-heading text-3xl leading-[1.08] font-bold tracking-[0.02em] uppercase sm:text-4xl',
+      isDark ? 'text-white' : 'text-[#1A2930] dark:text-[#F4F7F8]',
+    ]}
+  >
+    {title}
+  </Heading>
+
+  {subtitle && (
+    <p
+      class:list={[
+        'mt-4 text-base leading-relaxed',
+        isDark ? 'text-[#DCE4E8]' : 'text-[#4A5D66] dark:text-[#B6C6CE]',
+      ]}
+    >
+      {subtitle}
+    </p>
+  )}
+</div>

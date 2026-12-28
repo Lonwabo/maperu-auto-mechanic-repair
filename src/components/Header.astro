@@ -1,0 +1,102 @@
+---
+import { Image } from 'astro:assets';
+import maperuLogo from '../assets/maperu-logo.png';
+import maperuLogoWhite from '../assets/maperu-logo-white.png';
+import { NAV_LINKS, SITE } from '../data/site';
+import MobileNavDrawer from './MobileNavDrawer';
+import ThemeToggle from './ThemeToggle';
+
+const rawPath = Astro.url.pathname;
+const currentPath = rawPath === '/' ? '/' : rawPath.replace(/\/+$/, '');
+
+function isActive(href: string): boolean {
+  if (href === '/') return currentPath === '/';
+  return currentPath === href || currentPath.startsWith(`${href}/`);
+}
+---
+
+<header class="sticky top-0 z-40 border-b border-[#DCE4E8] bg-white transition-colors duration-200 dark:border-[#263B45] dark:bg-[#0B1317]">
+  <div class="h-1 w-full bg-[#009AB4]" aria-hidden="true" />
+  <div class="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-3 px-4 sm:gap-4 sm:px-6 md:h-[84px] lg:px-8">
+    <a
+      href="/"
+      class="flex shrink-0 items-center py-1"
+      aria-label={`${SITE.businessName} — Home`}
+    >
+      <Image
+        src={maperuLogo}
+        alt={`${SITE.businessName} logo`}
+        class="block h-14 w-auto object-contain md:h-16 dark:hidden"
+        loading="eager"
+      />
+      <Image
+        src={maperuLogoWhite}
+        alt={`${SITE.businessName} logo`}
+        class="hidden h-14 w-auto object-contain md:h-16 dark:block"
+        loading="eager"
+      />
+    </a>
+
+    <nav aria-label="Primary navigation" class="hidden items-center gap-7 md:flex">
+      {NAV_LINKS.map((link) => {
+        const active = isActive(link.href);
+        return (
+          <a
+            href={link.href}
+            aria-current={active ? 'page' : undefined}
+            class:list={[
+              'relative py-2 text-xs font-semibold tracking-[0.08em] uppercase transition-colors',
+              active
+                ? 'text-[#007A8F] dark:text-[#2AC2DC]'
+                : 'text-[#1A2930] hover:text-[#007A8F] dark:text-[#DCE4E8] dark:hover:text-[#2AC2DC]',
+            ]}
+          >
+            {link.label}
+            {active && (
+              <span
+                aria-hidden="true"
+                class="absolute inset-x-0 bottom-0 h-[2px] bg-[#009AB4]"
+              />
+            )}
+          </a>
+        );
+      })}
+    </nav>
+
+    <div class="flex items-center gap-2 sm:gap-2.5">
+      <ThemeToggle client:load />
+
+      <a
+        href={SITE.phones.primary.tel}
+        class="inline-flex min-h-[40px] items-center gap-1.5 border border-[#DCE4E8] bg-[#F4F7F8] px-3 py-2 text-xs font-semibold tracking-[0.05em] text-[#1A2930] uppercase transition-colors hover:border-[#009AB4] md:hidden dark:border-[#263B45] dark:bg-[#16242B] dark:text-[#F4F7F8]"
+        aria-label={`Call ${SITE.phones.primary.display}`}
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="14"
+          height="14"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+          class="text-[#007A8F] dark:text-[#2AC2DC]"
+        >
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+        </svg>
+        <span>Call</span>
+      </a>
+
+      <a
+        href="/contact#booking-wizard"
+        class="hidden min-h-[42px] items-center justify-center bg-[#007A8F] px-5 py-2.5 text-xs font-semibold tracking-[0.08em] text-white uppercase transition-colors hover:bg-[#1A2930] md:inline-flex dark:bg-[#009AB4] dark:text-[#0B1317] dark:hover:bg-[#2AC2DC]"
+      >
+        Book a Service
+      </a>
+
+      <MobileNavDrawer client:load navLinks={[...NAV_LINKS]} currentPath={currentPath} />
+    </div>
+  </div>
+</header>
